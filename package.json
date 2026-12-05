@@ -1,0 +1,9 @@
+{
+  "name": "monid-paseo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Monid plugin for Paseo: quotes, spend guard, and model comparison.",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}
