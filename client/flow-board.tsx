@@ -101,7 +101,7 @@ export function FlowScreen({ theme, hostId, compact }: { theme: Theme; hostId: s
         {providers.isPending && <Text style={styles.muted}>Looking for available agents…</Text>}
         {providers.isError && <ErrorText styles={styles}>{`Could not load agents: ${errorMessage(providers.error)}`}</ErrorText>}
         {providers.isError && <Button styles={styles} label="Refresh agents" onPress={() => { void providers.refetch(); }} />}
-        {providers.data?.length === 0 && <Text style={styles.muted}>No supported agent is available on this host. Configure Claude Code, Codex, OpenCode, OMP, or Pi in Paseo.</Text>}
+        {providers.data?.length === 0 && <Text style={styles.muted}>Enable Oh My Pi (OMP) in Paseo to plan Flows. Find a Tool works without an agent.</Text>}
         <View style={styles.row}>
           {providers.data?.map(({ id, label }) => (
             <Button key={id} styles={styles} label={label} accessibilityLabel={`${label}${id === chosenProvider ? ", selected" : ""}`}
@@ -135,7 +135,7 @@ export function FlowScreen({ theme, hostId, compact }: { theme: Theme; hostId: s
           {matches?.length === 0 && <Text style={styles.muted}>No matching models.</Text>}
           {!!matches && matches.length > 8 && <Text style={styles.muted}>Showing 8 of {matches.length}. Filter to find a model.</Text>}
         </View>}
-        <Text style={styles.muted}>Planning only reads the Monid catalog. Your agent provider’s normal usage may apply.</Text>
+        <Text style={styles.muted}>Flow uses OMP with no model tools. Planning reads the Monid catalog without running it. Model usage may apply.</Text>
         {plan.isError && <ErrorText styles={styles}>{errorMessage(plan.error)}</ErrorText>}
         {planning.isError && <ErrorText styles={styles}>{errorMessage(planning.error)}</ErrorText>}
         {planning.isError && <Button styles={styles} label="Refresh planning status" onPress={() => { void planning.refetch(); }} />}

@@ -64,8 +64,6 @@ export default function contribute(server: PluginServerContext) {
     }),
   ];
   const removeOpen = server.addHook("agent.open.before", async ({ request }) => {
-    const planningTools = request.background && planner.toolsFor(request.agentId);
-    if (planningTools) return { ...request, tools: [...request.tools, ...planningTools] };
     if (!request.background && request.labels["monid/enabled"] === "true") {
       return { ...request, tools: [...request.tools, ...tools] };
     }

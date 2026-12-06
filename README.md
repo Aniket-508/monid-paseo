@@ -18,10 +18,10 @@ A community plugin for browsing the [Monid catalog](https://monid.ai/tools), rev
 2. Enable plugins for the host in **Paseo → Settings → Plugins**. Install from the public Git repository:
 
    ```sh
-   paseo plugin add git:Aniket-508/monid-paseo
+   paseo plugin add git:Aniket-508/monid-paseo-plugin
    ```
 
-   To develop locally, use `paseo plugin install /absolute/path/to/monid-paseo` instead.
+   To develop locally, use `paseo plugin install /absolute/path/to/monid-paseo-plugin` instead.
 
 3. Allow this plugin in the Paseo app and open **Monid** from the sidebar.
 
@@ -39,7 +39,7 @@ For a supported agent, opt in at launch with `--label monid/enabled=true` (for e
 
 ## Flow
 
-Open **Monid → Flow**, choose a planning agent and model, and describe a task with two or more steps. **Plan Flow** uses the agent and Monid's free catalog calls; the agent provider’s normal usage may apply. Review each endpoint, its fixed input, any fields filled from earlier results, and the combined estimate. **Run all** approves that plan once.
+Open **Monid → Flow**, choose an Oh My Pi (OMP) model, and describe a task with two or more steps. Flow requires OMP 19.4.1 or later on the daemon PATH, enabled in Paseo. Planning runs OMP without built-in tools, extensions, or MCP servers. The plugin performs free Monid catalog searches and inspections between model calls. Your model provider’s normal usage may apply. Review the inputs, bindings, and combined estimate before selecting **Run all**.
 
 Independent steps run in parallel. A dependent step waits for the earlier result it is wired to; if the upstream step or binding fails, it will not make an unapproved substitute run. Use **Show result** for each receipt. **Saved Flows** reopens earlier plans and receipts. If Paseo stops tracking an approved Flow, check the existing receipts and Monid run history; nothing is automatically resubmitted.
 

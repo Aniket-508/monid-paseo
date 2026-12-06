@@ -1,5 +1,5 @@
 {
-  "name": "monid-paseo",
+  "name": "monid-paseo-plugin",
   "version": "0.1.0",
   "private": true,
   "description": "Discover, quote, and approve Monid runs in Paseo.",
