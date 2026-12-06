@@ -1,12 +1,24 @@
-import type { PluginClientContext } from "@getpaseo/plugin/client";
+import type { PluginClientContext, PluginSidebarItemProps } from "@getpaseo/plugin/client";
+import { SidebarRow } from "@getpaseo/plugin/client/ui";
+import { MonidScreen } from "./client/monid-screen";
+import { TimelineQuoteCard } from "./client/quote-card";
+import { timelineQuote } from "./shared/monid";
 
-// Monid UI contributions are added here in later phases:
-//   - addWorkspacePanel / addAgentPanel   (Flow board, Studio)
-//   - addComposerPillItem                 (balance chip)
-//   - addTimelineTransformer/Renderer     (quote + receipt cards)
-//   - addHeaderButton, addSettingsScreen, addSlashCommand, addCommandCenterItem
-//
-// Client code runs on desktop, web, and mobile (React Native, no DOM/CSS).
+const SCREEN_ID = "monid";
+
+function MonidSidebarItem({ currentScreen, openScreen }: PluginSidebarItemProps) {
+  return (
+    <SidebarRow
+      icon="Blocks"
+      active={currentScreen?.screenId === SCREEN_ID}
+      onPress={() => openScreen({ screenId: SCREEN_ID })}
+    />
+  );
+}
+
 export default function contribute(client: PluginClientContext) {
+  client.addScreen({ id: SCREEN_ID, title: "Monid", Component: MonidScreen });
+  client.addSidebarHeaderItem({ id: SCREEN_ID, title: "Monid", Component: MonidSidebarItem });
+  client.addTimelineRenderer({ kind: "monid-quote", version: 1, schema: timelineQuote, Component: TimelineQuoteCard });
   return () => {};
 }

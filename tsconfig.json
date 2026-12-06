@@ -7,7 +7,7 @@
     "strict": true,
     "skipLibCheck": true,
     "lib": ["ES2022"],
-    "types": []
+    "types": ["node", "react"]
   },
-  "include": ["index.client.tsx", "index.server.ts", "client", "server", "shared", "lib"]
+  "include": ["index.client.tsx", "index.server.ts", "client", "server", "shared", "tests"]
 }
